@@ -1,0 +1,85 @@
+output:
+  m3u: tv.m3u
+  txt: tv.txt
+  report: report.md
+probe:
+  enabled: true
+  timeout: 8
+  concurrency: 40
+  min_bitrate_kbps: 500
+  require_video: true
+  ipv6_probe: false
+keep:
+  max_per_channel: 5
+  sort_by: bitrate
+groups:
+  央视:
+  - ^CCTV[-\s]?\d+
+  - ^CGTN
+  - ^央视
+  卫视:
+  - 卫视$
+  - 凤凰
+  港澳台:
+  - TVB
+  - 翡翠
+  - 香港|澳门|台湾
+  - 中天|三立|东森|民视|华视|台视|中视|公视
+  地方:
+  - ^(北京|上海|广东|广州|深圳|江苏|浙江|山东|河南|河北|湖南|湖北|四川|重庆|天津|安徽|福建|江西|辽宁|吉林|黑龙江|山西|陕西|甘肃|青海|宁夏|新疆|西藏|内蒙古|云南|贵州|海南)
+  少儿:
+  - 少儿|卡通|动画|哈哈|优漫|卡酷|金鹰
+  体育:
+  - 体育|足球|NBA|ESPN|SPORT
+  电影:
+  - 电影|影院|CHC|MOVIE|CINEMA
+  国际:
+  - BBC|CNN|NHK|KBS|Discovery|National|HBO|Fox|Bloomberg
+aliases:
+  cctv1综合: CCTV-1 综合
+  cctv-1: CCTV-1 综合
+  cctv1hd: CCTV-1 综合
+  cctv2财经: CCTV-2 财经
+  cctv-2: CCTV-2 财经
+  cctv3综艺: CCTV-3 综艺
+  cctv-3: CCTV-3 综艺
+  cctv4中文国际: CCTV-4 中文国际
+  cctv-4: CCTV-4 中文国际
+  cctv5体育: CCTV-5 体育
+  cctv-5: CCTV-5 体育
+  cctv5+: CCTV-5+ 体育赛事
+  cctv-5+: CCTV-5+ 体育赛事
+  cctv6电影: CCTV-6 电影
+  cctv-6: CCTV-6 电影
+  cctv7国防军事: CCTV-7 国防军事
+  cctv-7: CCTV-7 国防军事
+  cctv8电视剧: CCTV-8 电视剧
+  cctv-8: CCTV-8 电视剧
+  cctv9纪录: CCTV-9 纪录
+  cctv-9: CCTV-9 纪录
+  cctv10科教: CCTV-10 科教
+  cctv-10: CCTV-10 科教
+  cctv11戏曲: CCTV-11 戏曲
+  cctv-11: CCTV-11 戏曲
+  cctv12社会与法: CCTV-12 社会与法
+  cctv-12: CCTV-12 社会与法
+  cctv13新闻: CCTV-13 新闻
+  cctv-13: CCTV-13 新闻
+  cctv14少儿: CCTV-14 少儿
+  cctv-14: CCTV-14 少儿
+  cctv15音乐: CCTV-15 音乐
+  cctv-15: CCTV-15 音乐
+  cctv16奥林匹克: CCTV-16 奥林匹克
+  cctv-16: CCTV-16 奥林匹克
+  cctv17农业农村: CCTV-17 农业农村
+  cctv-17: CCTV-17 农业农村
+blacklist:
+- 测试
+- test
+- 样片
+- 无信号
+- adult
+- 18+
+url_blacklist:
+- example.com
+epg_url: https://live.fanmingming.com/e.xml

@@ -1,0 +1,28 @@
+# 每行一个上游 M3U 订阅，# 开头是注释
+# 都是筛过的高质量源, 每天自动更新
+
+# Guovin: 每日自动测速筛选，质量最好，覆盖央视卫视地方
+https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u
+
+# fanmingming: 央视 + 卫视 + 港澳台 + 国际，国内网络友好
+https://live.fanmingming.com/tv/m3u/ipv6.m3u
+https://live.fanmingming.com/tv/m3u/global.m3u
+
+# YanG-1989: 综合聚合，源多
+https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u
+
+# Meroser: 手动维护，源少但质量高
+https://raw.githubusercontent.com/Meroser/IPTV/main/CCTV.m3u
+https://raw.githubusercontent.com/Meroser/IPTV/main/PLTV.m3u
+
+# suxuang: 酒店源 + 组播源，1080p 多
+https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u
+
+# joevess: 港台 + 海外
+https://raw.githubusercontent.com/joevess/IPTV/main/home.m3u8
+
+# vbskycn: 大陆 + 港澳台
+https://raw.githubusercontent.com/vbskycn/iptv/master/tv/iptv4.m3u
+
+# iptv-org 国区 (兜底, 里面有一些海外源)
+https://iptv-org.github.io/iptv/countries/cn.m3u

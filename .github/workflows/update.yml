@@ -1,0 +1,80 @@
+name: Update IPTV list
+
+on:
+  schedule:
+    # 每天两次 (北京时间 06:00 和 18:00)
+    - cron: "0 22 * * *"
+    - cron: "0 10 * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'sources.txt'
+      - 'config.yaml'
+      - 'aggregate.py'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install deps
+        run: pip install -r requirements.txt
+
+      - name: Aggregate
+        run: python aggregate.py
+
+      - name: Publish to dist branch
+        run: |
+          set -e
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # 保存产物到临时目录
+          mkdir -p /tmp/dist
+          cp tv.m3u tv.txt report.md /tmp/dist/
+
+          # 切到 dist 分支 (不存在就用 orphan 初始化, 存在就正常 checkout)
+          if git ls-remote --exit-code --heads origin dist >/dev/null 2>&1; then
+            git fetch origin dist
+            git checkout dist
+          else
+            git checkout --orphan dist
+            git rm -rf . >/dev/null 2>&1 || true
+          fi
+
+          # 只保留 tv.m3u / tv.txt / report.md
+          find . -maxdepth 1 -type f ! -name 'tv.m3u' ! -name 'tv.txt' ! -name 'report.md' -delete
+          cp /tmp/dist/* .
+
+          git add tv.m3u tv.txt report.md
+
+          if git diff --cached --quiet; then
+            echo "无变化, 跳过 commit"
+          else
+            git commit -m "update $(date -u +%FT%TZ)"
+            git push origin dist
+          fi
+
+      - name: Upload artifact (30 天下载留档)
+        uses: actions/upload-artifact@v4
+        with:
+          name: iptv-list-${{ github.run_number }}
+          path: |
+            tv.m3u
+            tv.txt
+            report.md
+          retention-days: 30
